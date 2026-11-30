@@ -3,12 +3,17 @@
 
 # shell 脚本必须 LF（在 Android/Linux 上执行）
 *.sh    text eol=lf
+
+# Windows 批处理必须 CRLF
 *.bat   text eol=crlf
 
-# 二进制文件不做转换
-*.png   binary
-*.sig   binary
-rol_timer_sig binary
+# ---- 二进制：禁止任何换行/编码转换 ----
+# 注意 rol_timer_sig 没有扩展名，必须按完整路径单独声明
+bin/rol_timer_sig  binary
+*.sig              binary
+*.ko               binary
+*.png              binary
+*.bin              binary
 
-# 只读查看
+# 文档
 *.md    text
