@@ -115,16 +115,17 @@ echo       在线
 
 REM ---------- [3/5] 状态 + boot guard ----------
 echo [3/5] 读状态 ...
-"%ADB%" -s %SERIAL% shell "echo UP=$(cut -d' ' -f1 /proc/uptime); echo SEL=$(getenforce); echo BID=$(cat /proc/sys/kernel/random/boot_id 2>/dev/null); echo ATB=$(cat %W2%/attempt.bid 2>/dev/null); echo SUV=$(su -c 'id -u' 2>/dev/null || echo none)" >"%T1%" 2>nul
-set "UPN=" & set "SELN=" & set "BIDN=" & set "ATBN=" & set "SUV="
+"%ADB%" -s %SERIAL% shell "echo UP=$(cut -d' ' -f1 /proc/uptime); echo SEL=$(getenforce); echo BID=$(cat /proc/sys/kernel/random/boot_id 2>/dev/null); echo ATB=$(cat %W2%/attempt.bid 2>/dev/null); echo AIR=$(settings get global airplane_mode_on 2>/dev/null); echo SUV=$(su -c 'id -u' 2>/dev/null || echo none)" >"%T1%" 2>nul
+set "UPN=" & set "SELN=" & set "BIDN=" & set "ATBN=" & set "SUV=" & set "AIR="
 for /f "tokens=2 delims==" %%v in ('findstr /B /C:"UP=" "%T1%"')  do set "UPN=%%v"
 for /f "tokens=2 delims==" %%v in ('findstr /B /C:"SEL=" "%T1%"') do set "SELN=%%v"
 for /f "tokens=2 delims==" %%v in ('findstr /B /C:"BID=" "%T1%"') do set "BIDN=%%v"
 for /f "tokens=2 delims==" %%v in ('findstr /B /C:"ATB=" "%T1%"') do set "ATBN=%%v"
 for /f "tokens=2 delims==" %%v in ('findstr /B /C:"SUV=" "%T1%"') do set "SUV=%%v"
+for /f "tokens=2 delims==" %%v in ('findstr /B /C:"AIR=" "%T1%"') do set "AIR=%%v"
 set "UPINT=0"
 for /f "tokens=1 delims=." %%u in ("!UPN!") do set "UPINT=%%u"
-echo       SELinux=!SELN!  uptime=!UPINT!s
+echo       SELinux=!SELN!  uptime=!UPINT!s  飞行模式=!AIR!
 
 if "!SUV!"=="0" (
     echo       本 boot 已是 ROOT, 跳过 exploit 直接修桶
@@ -138,6 +139,26 @@ if defined BIDN if "!ATBN!"=="!BIDN!" (
 if not "!SELN!"=="Enforcing" (
     echo   [X] SELinux 是 !SELN!, 期望 Enforcing, 建议先重启平板
     goto :FAIL
+)
+
+REM ---------- 断网检查 (2026-12-01 用户实测: 不断网必重启) ----------
+REM 从 exploit 成功到修桶完成之间, 桶 255 还是坏的.
+REM 此时若连着网, 系统服务会在窗口内 bind 端口, 撞上 port&0xff==0xff 就 panic.
+REM 模式 = 0 表示飞行模式关着 = 有网, 必须拦下.
+if not "!AIR!"=="1" (
+    if not "!SUV!"=="0" (
+        echo.
+        echo   [X] 没有断网, 不能继续
+        echo.
+        echo       拿 root 期间桶 255 还是坏的, 联网时系统 bind 端口会撞坏桶
+        echo       直接 panic 重启, root 也就没了. 实测多次, 不断网必重启.
+        echo.
+        echo   先开飞行模式再跑:
+        echo       adb shell "cmd connectivity airplane-mode enable"
+        echo   或者手动打开平板的飞行模式
+        echo.
+        goto :FAIL
+    )
 )
 
 REM ---------- [4/5] 推送 + 布置 (修桶物料一并到位) ----------
