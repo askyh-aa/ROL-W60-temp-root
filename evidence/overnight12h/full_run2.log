@@ -1,0 +1,74 @@
+============================================================
+  ROL-W60  快速临时 ROOT   routeB+
+============================================================
+  adb    : D:\tools\platform-tools\adb.exe
+  设备   : YOUR_SERIAL
+  日志   : D:\apuse\桌面\临时root\_root_logs
+============================================================
+
+[1/7] 本地准备 ...
+      10 个文件就绪
+[2/7] 连接设备 ...
+      在线
+[3/7] 读状态 ...
+      SELinux=Enforcing  uptime=635s  kernelsu=1
+
+  [OK] 本 boot 已经是 ROOT, 跳过 exploit, 直接做修桶+模块
+uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0
+
+  [7] 修桶 255 + 装 LSPosed ...
+      临时开飞行模式保护修桶窗口 ...
+      修桶 ...
+hash=0xffffffe32d42b5b8
+list=0xffffffe32d42cda8
+crosscheck=ok
+next=ffffffe32d42cda8 prev=ffffffe32d42cda8
+BKT_ALREADY
+      桶已健康
+      桶已修好, 关飞行模式恢复联网 ...
+      装模块 + 启用 (post-fs-data 慢, 约 3-4 分钟) ...
+bucket=ok
+installed=zygisksu (skip)
+installed=zygisk_lsposed (skip)
+post-fs-data ...
+pfd_rc=0
+update_flags_cleared
+manager=installed (skip)
+--- state ---
+zygisk_lsposed
+zygisksu
+zygisksu present update=no
+zygisk_lsposed present update=no
+lspd=not_yet (needs soft reboot)
+LSP_PARTIAL:need_soft_reboot
+      软重启 (lspd 靠这步注入; USB 会断, 别拔线) ...
+      内核存活, boot_id 未变
+
+  [验收]
+      lspd 还没起来, 再软重启一次看看
+http=000
+      日志已存 D:\apuse\桌面\临时root\_root_logs
+
+------------------------------------------------------------
+  能力边界, 本机实测 (33/34 节已更新)
+------------------------------------------------------------
+   可以  su -c 任意命令 / 读写任意文件 / dmesg / 备份导出
+   可以  magiskpolicy --live        必须在 insmod 之后
+   可以  ksud module list / feature list / feature set
+   ------
+   修桶后  联网 / 装模块 / 软重启 全部安全 (34 节实测)
+   仍会崩  加载无 NOTE 节的旧 bktfix.ko (要用 bktfix2.ko)
+   ------
+   若上面修桶失败, 桶 255 还是坏的, 别联网别装模块. 手动重试:
+     adb shell "su -c 'sh /data/local/tmp/work2/bktfix_go.sh'"
+------------------------------------------------------------
+  本 boot 已用 635 秒
+  (旧版这里写"还剩 N 分钟会自己重启", 那是误判:
+   35 分钟不是时限, 是 bind 撞坏桶 255 的概率. 修桶后不再有这个问题)
+  硬重启后 root 消失, 重跑本脚本即可
+------------------------------------------------------------
+
+结束: 周一 2026/11/30 10:57:05.38
+日志: D:\apuse\桌面\临时root\_root_logs\root_23996.log
+
+Press any key to continue . . . 

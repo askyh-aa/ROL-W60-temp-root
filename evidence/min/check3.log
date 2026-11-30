@@ -1,0 +1,43 @@
+============================================================
+  ROL-W60  极简 ROOT   拿 root + 修桶
+============================================================
+  *** CHECK: 只推送校验, 不触发 exploit ***
+  不装模块 / 不软重启 / 不碰飞行模式
+  修完桶后自己软重启一次, LSPosed 就生效
+============================================================
+
+[1/5] 备料 ...
+      11 个文件就绪, bktfix2.ko 校验通过
+[2/5] 连设备 ...
+      在线
+[3/5] 读状态 ...
+      SELinux=Enforcing  uptime=1131s
+      本 boot 已是 ROOT, 跳过 exploit 直接修桶
+[4/5] 推送布置 ...
+      rol_timer_sig ok
+      ksud(原版) ok
+      ko61.ko ok
+      就位
+      修桶 ...
+hash=0xffffffde3942b5b8
+list=0xffffffde3942cda8
+crosscheck=ok
+next=ffffff8157e20108 prev=ffffff800e5fe4c8
+BKT_ALREADY
+
+============================================================
+   完成:  ROOT + 桶已修
+============================================================
+uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:ksu:s0
+bktfix 16384 0 [permanent], Live 0xffffffde3c25d000 (OE)
+kernelsu 217088 3 - Live 0xffffffde3c603000 (OE)
+
+  已装模块不会被删. 自己软重启一次 LSPosed 就生效:
+    adb shell "su -c 'setprop ctl.restart zygote'"
+  若 lspd 没起, 先起它再软重启:
+    adb shell "su -c 'cd /data/adb/modules/zygisk_lsposed ^&^& nohup ./lspd ^>/dev/null 2^>^&1 ^&'"
+============================================================
+
+结束: 周一 2026/11/30 11:49:17.70
+
+Press any key to continue . . . 

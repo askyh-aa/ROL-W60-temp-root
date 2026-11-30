@@ -1,7 +1,7 @@
 # ROL-W60 临时 Root（HONOR 荣耀平板 GT）
 
 > **HONOR ROL-W60 / MT8792 / Kernel 6.1.157** 的临时 root 完整方案。
-> 零分区写入、Bootloader 保持锁定。
+> 零分区写入、Bootloader 保持锁定、不触发保修。
 
 ---
 
@@ -235,7 +235,8 @@ evidence/         关键证据
 
 ## 致谢
 
-**这个项目不是从零开始的。** 下面每一个来源都直接决定了某一步能不能走通。
+**这个项目不是从零开始的。** 下面每一个来源都直接决定了某一步能不能走通，
+按「对我们的实际贡献」排序。
 
 ### 核心链路
 
@@ -256,6 +257,7 @@ evidence/         关键证据
   `fake` 实测 `KSU_LOADED` 模块 Live，是验证链路可行性的关键旁证。
 - **[qq2770355800/ExtractKit](https://github.com/qq2770355800/ExtractKit)** ——
   面向 MagicOS 的 exploit 实验工具，`kallsyms` 与结构偏移的自动标定思路来自这里。
+  （工作区 `_src/ek961/` 即此项目）
 
 ### 同厂商 / 同链路的先例
 
@@ -282,8 +284,10 @@ evidence/         关键证据
   （`perf_event_open` 的 callchain 绕过，仅用于 KASLR slide 标定）——
   公开原理是本项目所有工作的起点。特别感谢把**能力边界写清楚**的研究者：
   98937 只做信息泄漏、不是提权原语，这一点避免了走弯路。
-- **`woshigenm`** —— 关于 `RB_EMPTY_NODE` 的笔记独立印证了写入原语的边界，
-  直接帮助理解了为什么 `mode=3` 写不出任意值。
+- **`woshigenm`** —— 关于 `RB_EMPTY_NODE` 的笔记独立印证了写入原语的边界
+  （payload 只用 `[target]=A(自指)` 或 `0`，设计目标是「`RB_EMPTY_NODE` 为真后
+  `cleanup_timerqueue()` 只处理一个节点就结束」）。这直接帮助我们理解了
+  为什么 `mode=3` 写不出任意值。
 
 ### 工具链
 
@@ -299,5 +303,4 @@ Android NDK (r27c) / LLVM / `llvm-objdump` / `llvm-objcopy` —— 手写内核�
 
 ## License
 
-见 [LICENSE](LICENSE)。本项目自有代码为 **MIT**；
-`src/rol_timer.c` 与 `bin/rol_timer_sig` 的第三方位见 [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md)。
+见 [LICENSE](LICENSE)。若未指定，默认 **MIT**（仅限本仓库自有代码）。

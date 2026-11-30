@@ -1,0 +1,12 @@
+=== start Sun Nov 29 22:17:24 CST 2026 ===
+uptime: 2300.16 16963.68
+enforce: Permissive
+self_pid: 17234
+--- pre modules ---
+kernelsu 217088 1 - Live 0xffffffedb8dea000 (OE)
+mkp 61440 0 - Live 0xffffffedb2185000 (O)
+mrdump 81920 23 microdump,mtk_heap_debug,mtk_ccu,vcp,mali_kbase_mt6897_r44,apusys,mtk_gpufreq_mt6897,bus_parity,dbg_error_flag,adsp,ufs_mediatek_dbg,mtk_mmc_dbg,blocktag,mediatek_drm,mmqos_common,mtk_mmdvfs_debug,spmi_mtk_pmif,boottrace_mtk,log_store,cache_parity,mkp,monitor_hang,aee_hangdet, Live 0xffffffedb2140000 (O)
+--- pre selinux enforce ---
+Permissive
+--- insmod noop.ko (head=0xffffffedb542cda8) ---
+[+] g_head <- 0xffffffedb542cda8, 加载 /data/local/tmp/work2/noop.ko (flags=0)

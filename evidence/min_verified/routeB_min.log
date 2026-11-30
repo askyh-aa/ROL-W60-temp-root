@@ -1,0 +1,12 @@
+=== routeB_min start Mon Nov 30 11:58:35 CST 2026 ===
+uid=0 ctx=u:r:kernel:s0
+--- modules kept ---
+zygisk_lsposed
+zygisksu
+Error: Failed to set feature su_compat to 1
+
+Caused by:
+    Bad file descriptor (os error 9)
+su_compat rc=1
+--- NOT running real magiskpolicy (route B min) ---
+=== routeB_min end ===

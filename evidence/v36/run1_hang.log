@@ -1,0 +1,57 @@
+============================================================
+  ROL-W60  快速临时 ROOT   routeB+
+============================================================
+  adb    : D:\tools\platform-tools\adb.exe
+  设备   : YOUR_SERIAL
+  日志   : D:\apuse\桌面\临时root\_root_logs
+============================================================
+
+[1/7] 本地准备 ...
+      10 个文件就绪
+[2/7] 连接设备 ...
+      在线
+[3/7] 读状态 ...
+      SELinux=Enforcing  uptime=66s  kernelsu=0
+[4/7] 推送 ...
+      完成
+[5/7] 布置 ...
+      rol_timer_sig(-7) ok
+      ksu_run.sh ok
+      ksud ok
+      ko61.ko ok
+      magiskpolicy(wrapper) ok
+[6/7] 触发 exploit ...
+      USB 会断开, 这是正常的, 别拔线
+
+launched pid=9352
+[7/7] 等待 root ...
+      ... 2s
+      ... 4s
+      ... 6s
+
+============================================================
+   [OK] ROOT 成功      约 8 秒
+============================================================
+uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0
+
+CapEff:	000001ffffffffff
+kernelsu 217088 0 - Live 0xffffffe330a77000 (OE)
+Enforcing
+
+  su -c 用法已确认, 直接这样用:
+    adb shell "su -c '的命令'"
+
+  [7] 修桶 255 + 装 LSPosed ...
+      临时开飞行模式保护修桶窗口 ...
+      修桶 ...
+hash=0xffffffe32d42b5b8
+list=0xffffffe32d42cda8
+crosscheck=ok
+next=ffffffe32d42cda8 prev=00000000000000a8
+[+] g_head <- 0xffffffe32d42cda8, 加载 /data/local/tmp/work2/bktfix2.ko (flags=0)
+[OK] finit_module 成功, init 已执行
+after next=ffffffe32d42cda8 prev=ffffffe32d42cda8
+BKT_OK
+      桶已健康
+      桶已修好, 关飞行模式恢复联网 ...
+      装模块 + 启用 (post-fs-data 慢, 约 3-4 分钟) ...

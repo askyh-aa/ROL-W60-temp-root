@@ -1,0 +1,13 @@
+UPTIME=44554.89 60115.87
+BOOTID=08646d7f-50de-486d-874b-e9421193a9a2
+ENFORCE=Enforcing
+uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:ksu:s0
+---MODULES---
+bktfix 16384 0 [permanent], Live 0xffffffdee5e8d000 (OE)
+noop 16384 0 [permanent], Live 0xffffffdee53ce000 (OE)
+kernelsu 217088 8 - Live 0xffffffdee5eb4000 (OE)
+---ZNCOUNT=8
+---LSPD=24036
+---MODDIR---
+zygisk_lsposed
+zygisksu

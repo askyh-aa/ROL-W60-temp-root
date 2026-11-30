@@ -77,7 +77,7 @@ g_done:	.quad	0x0				/* 本模块不写; 判活看 /proc/modules 里有没有 no
 	.section	.note.gnu.build-id, "a", %note
 	.p2align	2
 	.long	4			/* namesz = "GNU\0" */
-	.long	20			/* descsz */
+	.long	20			/* descsz = 20 (sha1) */
 	.long	3			/* NT_GNU_BUILD_ID */
 	.asciz	"GNU"
 	.byte	0x6e,0x6f,0x6f,0x70,0x6d,0x6f,0x64,0x2d	/* 自造 build-id, 20 字节 */

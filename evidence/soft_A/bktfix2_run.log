@@ -1,0 +1,24 @@
+=== start Sun Nov 29 22:52:55 CST 2026 ===
+uptime: 1903.55 14057.72
+enforce: Enforcing
+self_pid: 14821
+--- pre modules ---
+noop 16384 0 [permanent], Live 0xffffffdee53ce000 (OE)
+kernelsu 217088 0 - Live 0xffffffdee5eb4000 (OE)
+mkp 61440 0 - Live 0xffffffdee1ebd000 (O)
+mrdump 81920 23 microdump,mtk_heap_debug,mtk_ccu,vcp,mali_kbase_mt6897_r44,apusys,mtk_gpufreq_mt6897,bus_parity,dbg_error_flag,adsp,ufs_mediatek_dbg,mtk_mmc_dbg,blocktag,mediatek_drm,mmqos_common,mtk_mmdvfs_debug,spmi_mtk_pmif,boottrace_mtk,log_store,cache_parity,mkp,monitor_hang,aee_hangdet, Live 0xffffffdee1e70000 (O)
+--- pre selinux enforce ---
+Enforcing
+--- insmod bktfix2.ko (head=0xffffffdee922cda8) ---
+[+] g_head <- 0xffffffdee922cda8, 加载 /data/local/tmp/work2/bktfix2.ko (flags=0)
+[OK] finit_module 成功, init 已执行
+insmod_rc=0
+--- post modules ---
+bktfix 16384 0 [permanent], Live 0xffffffdee5e8d000 (OE)
+noop 16384 0 [permanent], Live 0xffffffdee53ce000 (OE)
+kernelsu 217088 0 - Live 0xffffffdee5eb4000 (OE)
+mkp 61440 0 - Live 0xffffffdee1ebd000 (O)
+mrdump 81920 23 microdump,mtk_heap_debug,mtk_ccu,vcp,mali_kbase_mt6897_r44,apusys,mtk_gpufreq_mt6897,bus_parity,dbg_error_flag,adsp,ufs_mediatek_dbg,mtk_mmc_dbg,blocktag,mediatek_drm,mmqos_common,mtk_mmdvfs_debug,spmi_mtk_pmif,boottrace_mtk,log_store,cache_parity,mkp,monitor_hang,aee_hangdet, Live 0xffffffdee1e70000 (O)
+--- post uptime ---
+1903.71 14058.74
+=== done Sun Nov 29 22:52:55 CST 2026 ===

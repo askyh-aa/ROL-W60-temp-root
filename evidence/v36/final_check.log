@@ -1,0 +1,56 @@
+============================================================
+  ROL-W60  快速临时 ROOT   routeB+
+============================================================
+  *** CHECK 模式: 只做到推送就停, 不触发 exploit ***
+  adb    : D:\tools\platform-tools\adb.exe
+  设备   : YOUR_SERIAL
+  日志   : D:\apuse\桌面\临时root\_root_logs
+============================================================
+
+[1/7] 本地准备 ...
+      10 个文件就绪
+[2/7] 连接设备 ...
+      在线
+[3/7] 读状态 ...
+      SELinux=Enforcing  uptime=2356s  kernelsu=1
+
+  [OK] 本 boot 已经是 ROOT, 跳过 exploit, 直接做修桶+模块
+uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:ksu:s0
+
+  [7] 修桶 255 + 装 LSPosed ...
+      临时开飞行模式保护修桶窗口 ...
+      修桶 ...
+hash=0xffffffe32d42b5b8
+list=0xffffffe32d42cda8
+crosscheck=ok
+next=ffffffe32d42cda8 prev=ffffffe32d42cda8
+BKT_ALREADY
+      桶已健康
+      桶已修好, 关飞行模式恢复联网 ...
+
+  CHECK: 桶已验好, 不装模块不软重启. 去掉 check 参数即走完整流程
+      日志已存 D:\apuse\桌面\临时root\_root_logs
+
+------------------------------------------------------------
+  能力边界, 本机实测 (33/34 节已更新)
+------------------------------------------------------------
+   可以  su -c 任意命令 / 读写任意文件 / dmesg / 备份导出
+   可以  magiskpolicy --live        必须在 insmod 之后
+   可以  ksud module list / feature list / feature set
+   ------
+   修桶后  联网 / 装模块 / 软重启 全部安全 (34 节实测)
+   仍会崩  加载无 NOTE 节的旧 bktfix.ko (要用 bktfix2.ko)
+   ------
+   若上面修桶失败, 桶 255 还是坏的, 别联网别装模块. 手动重试:
+     adb shell "su -c 'sh /data/local/tmp/work2/bktfix_go.sh'"
+------------------------------------------------------------
+  本 boot 已用 2356 秒
+  (旧版这里写"还剩 N 分钟会自己重启", 那是误判:
+   35 分钟不是时限, 是 bind 撞坏桶 255 的概率. 修桶后不再有这个问题)
+  硬重启后 root 消失, 重跑本脚本即可
+------------------------------------------------------------
+
+结束: 周一 2026/11/30 11:25:58.51
+日志: D:\apuse\桌面\临时root\_root_logs\root_29613.log
+
+Press any key to continue . . . 

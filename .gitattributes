@@ -9,3 +9,6 @@
 *.png   binary
 *.sig   binary
 rol_timer_sig binary
+
+# 只读查看
+*.md    text
