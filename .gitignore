@@ -1,0 +1,51 @@
+# ---- 大文件与固件（版权风险 / 体积） ----
+*.img
+*.bin
+*.apk
+*.zip
+*.7z
+*.tar
+*.gz
+
+# ---- 第三方工具链 ----
+_src/
+android-ndk*/
+**/android-ndk*/
+
+# ---- 崩溃日志库（285MB 重复数据，只保留 pstore 文本） ----
+**/log_*.db
+**/*.db-shm
+**/*.db-wal
+
+# ---- 内核符号全表（可重新 dump，各 21MB） ----
+**/kallsyms_*.txt
+
+# ---- 中间产物与试错脚本 ----
+_build_*/
+_box-agent-scratch/
+__pycache__/
+*.pyc
+*.o
+
+# ---- 备份 ----
+*.bak
+*.bak_*
+backup-*.zip
+*_backup_*/
+
+# ---- 日志（只忽略根目录的, evidence 下的 log 是证据要保留） ----
+/*.log
+_root_logs/
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 敏感信息 ----
+# 若你在本地用真实序列号跑脚本，别提交回来
+*.local
+.env
+secret*

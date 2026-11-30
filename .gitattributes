@@ -1,0 +1,11 @@
+# 统一换行符，避免 Windows 上 checkout 后 shell 脚本变 CRLF 而无法执行
+* text=auto
+
+# shell 脚本必须 LF（在 Android/Linux 上执行）
+*.sh    text eol=lf
+*.bat   text eol=crlf
+
+# 二进制文件不做转换
+*.png   binary
+*.sig   binary
+rol_timer_sig binary
